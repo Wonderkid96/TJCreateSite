@@ -46,7 +46,6 @@ function ProjectTile({
   // onCanPlay so a clip that was still buffering on first hover starts
   // as soon as it has data, instead of silently staying on the poster.
   const hoverVideoActiveRef = useRef(false);
-  const hoverVideoReverseRaf = useRef(0);
   // Hydration-safe: false on the server and the first client render, real
   // value after — the render branches below (hover-video, parallax insets)
   // must match server HTML or React throws #418 on touch devices.
@@ -56,9 +55,9 @@ function ProjectTile({
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [dayNightIsNight, setDayNightIsNight] = useState(false);
   // hover-video: true whenever the static poster still should be showing
-  // (never hovered yet, or fully rewound back to it). Flips false the
-  // moment playback starts, and back to true once the leave-rewind
-  // reaches the start — so the tile always settles back on the thumbnail.
+  // (never hovered yet, or the cursor has left). Flips false the moment
+  // playback starts, and back to true on leave, when the video fades out
+  // over the poster — so the tile always settles back on the thumbnail.
   const [hoverVideoIdle, setHoverVideoIdle] = useState(true);
 
   // Scroll parallax for inner media. Disabled on touch devices: with 15
@@ -212,11 +211,6 @@ function ProjectTile({
     return () => window.clearInterval(id);
   }, [isTouchDevice, prefersReducedMotion, project.kind]);
 
-  // Cancel any in-flight reverse RAF when the tile unmounts
-  useEffect(() => {
-    return () => cancelAnimationFrame(hoverVideoReverseRaf.current);
-  }, []);
-
   // Hover-video tiles render with preload="none" so an off-screen tile
   // costs nothing. Promote to "metadata" once the tile is close to the
   // viewport: that fetches the moov atom and first frames, so the first
@@ -248,47 +242,23 @@ function ProjectTile({
   }, [isTouchDevice, project.kind]);
 
   const onLeave = () => {
-    // Hover-video: always rewind back to the start (and the poster still
-    // takes back over) regardless of how far playback got — the tile
-    // should never settle on a mid- or end-of-clip frame.
+    // Hover-video: pause where it is and crossfade back to the poster
+    // still (the opacity transitions below), so the tile never settles on
+    // a mid- or end-of-clip frame. onEnter restarts from the beginning.
     const hv = hoverVideoRef.current;
     if (hv) {
-      cancelAnimationFrame(hoverVideoReverseRaf.current);
       hoverVideoActiveRef.current = false;
       hv.pause();
-
-      if (hv.currentTime <= 0.02) {
-        hv.currentTime = 0;
-        setHoverVideoIdle(true);
-        return;
-      }
-      const REVERSE_SPEED = 0.7;
-      // Step back one frame synchronously to eliminate the freeze-then-jolt gap
-      hv.currentTime = Math.max(0, hv.currentTime - REVERSE_SPEED / 60);
-      let last = performance.now();
-      const tick = (now: number) => {
-        const delta = Math.min((now - last) / 1000, 0.05);
-        last = now;
-        const next = hv.currentTime - REVERSE_SPEED * delta;
-        if (next <= 0) {
-          hv.currentTime = 0;
-          setHoverVideoIdle(true);
-          return;
-        }
-        hv.currentTime = next;
-        hoverVideoReverseRaf.current = requestAnimationFrame(tick);
-      };
-      hoverVideoReverseRaf.current = requestAnimationFrame(tick);
+      setHoverVideoIdle(true);
     }
   };
   const onEnter = () => {
     // Same WCAG 2.3.3 gate as every other autoplay path in this file: with
     // reduced motion on, hover/focus keeps the static poster.
     if (prefersReducedMotion) return;
-    // Hover-video: cancel any ongoing reverse, play forward from the start
+    // Hover-video: play forward from the start
     const hv = hoverVideoRef.current;
     if (hv) {
-      cancelAnimationFrame(hoverVideoReverseRaf.current);
       hoverVideoActiveRef.current = true;
       // First hover on a still-deferred clip: promote to full buffering.
       // The poster stays up until playback actually starts, so the wait
@@ -413,8 +383,8 @@ function ProjectTile({
             {kind === "hover-video" && project.video && (
               <>
                 {/* Poster still — the resting thumbnail on every device.
-                    On desktop it crossfades out on hover and back in once
-                    the leave-rewind reaches the start; on touch it's the
+                    On desktop it crossfades out on hover and back in when
+                    the cursor leaves; on touch it's the
                     only thing rendered, since the video below never mounts. */}
                 {project.videoPoster && (
                   <Image

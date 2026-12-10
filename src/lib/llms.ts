@@ -1,4 +1,4 @@
-import { CLIENTS_WITH_LOGOS, FAQS, OWN_PRODUCTS, PROJECTS, SERVICES } from "@/lib/content";
+import { CLIENTS_WITH_LOGOS, FAQS, OWN_PRODUCTS, PROJECTS, SERVICE_PAGES } from "@/lib/content";
 import { BEHANCE_URL, CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, SITE_URL } from "@/lib/site";
 
 // /llms.txt and /llms-full.txt (llmstxt.org): plain-text summaries for AI
@@ -24,8 +24,8 @@ export function buildLlmsText({ full }: { full: boolean }) {
     "",
     "## Services",
     "",
-    ...SERVICES.map(
-      (service) => `- [${service.title}](${SITE_URL}/#services): ${service.blurb} Capabilities: ${service.items.join(", ")}.`,
+    ...SERVICE_PAGES.map(
+      (page) => `- [${page.pageTitle}](${SITE_URL}/services/${page.slug}): ${page.summary} Includes: ${page.items.join(", ")}.`,
     ),
     "",
     "## Work",

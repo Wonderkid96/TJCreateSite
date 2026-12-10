@@ -710,6 +710,8 @@ export const OWN_PRODUCTS = [
 
 export type Service = {
   title: string;
+  /** The service's own page, /services/<slug> (SERVICE_PAGES). */
+  slug: string;
   blurb: string;
   items: string[];
 };
@@ -717,6 +719,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     title: "Graphic Design",
+    slug: "graphic-design",
     blurb:
       "Campaign artwork, print and packaging for brands, products and events. For artists and labels that means release artwork, tour and gig posters and social assets, built to stay consistent wherever they land, from a shop shelf to a feed.",
     items: [
@@ -732,6 +735,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Motion Graphics",
+    slug: "motion-design",
     blurb:
       "Motion built to carry an idea beyond the static. Lyric videos, Spotify Canvas and Apple Music animated cover art, logo animations, promos, social cuts and LED screen loops for live shows, with animation, typography, compositing and 3D brought together where the job needs it.",
     items: [
@@ -748,6 +752,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "3D Design",
+    slug: "3d-product-rendering",
     blurb:
       "Product visualisation, modelling, materials, lighting and animation in Blender for campaigns that need more than supplied photography. From standalone product renders and packshots to fully built scenes, packaging visuals and product animation.",
     items: [
@@ -823,5 +828,148 @@ export const FAQS: Faq[] = [
     question: "How does a project start?",
     answer:
       "Email hello@tjcreate.co.uk with what you're making, where it will run, any references and the deadline. I'll come back with questions, then scope, timeline and fees are agreed in writing before work starts.",
+  },
+];
+
+export type ServicePage = {
+  slug: string;
+  /** Heading on the page; the site adds the accent full stop. */
+  name: string;
+  /** Title tag, before the site suffix: the search the page answers. */
+  pageTitle: string;
+  /** Meta description, under 160 characters. */
+  summary: string;
+  /** schema.org Service serviceType. */
+  serviceType: string;
+  intro: string[];
+  items: string[];
+  /** Project slugs shown as the page's work, in order. */
+  projects: string[];
+  /** Questions from FAQS, by exact question text. */
+  faqs: string[];
+};
+
+/**
+ * One page per discipline, plus lyric videos, which people search for on
+ * their own. Every claim is a fact from the projects, services or FAQ above;
+ * the copy is first person, like the FAQ. Pages, sitemap, schema and
+ * llms.txt are generated from this list.
+ */
+export const SERVICE_PAGES: ServicePage[] = [
+  {
+    slug: "motion-design",
+    name: "Motion design",
+    pageTitle: "Freelance motion designer in the UK",
+    summary:
+      "Freelance motion designer in Lincoln, UK: launch films, lyric videos, logo animation, social content and LED loops for brands, artists and agencies.",
+    serviceType: "Motion design",
+    intro: [
+      "I'm Toby Johnson, a freelance motion designer in Lincoln, working remotely for brands, artists, labels and agencies. Most of the work is built in After Effects, with Blender when a piece needs 3D.",
+      "That covers launch films for tech companies, such as the Shipaton 2026 film for RevenueCat, made through Klutch Studio; lyric videos, Spotify Canvas loops and animated cover art for releases; logo animations built from existing brand assets; social cuts; and LED screen loops for live shows.",
+      "Agencies use me for white-label and overflow work, from their designs and motion rules. Before going freelance full-time I spent two years in-house at Marathon Music Group.",
+    ],
+    items: [
+      "Launch films",
+      "Lyric videos",
+      "Spotify Canvas loops",
+      "Animated cover art",
+      "Logo animation",
+      "Animated typography",
+      "Promos & trailers",
+      "Social content",
+      "LED screen loops",
+      "Broadcast graphics",
+    ],
+    projects: ["shipaton-2026", "liar-liar", "baraka-loop", "jb-wrong-places", "headphone-animation", "carousel-square"],
+    faqs: [
+      "Can you animate an existing logo or brand?",
+      "Do you make visuals for live shows and LED screens?",
+      "Do you work with agencies and studios?",
+      "How does a project start?",
+    ],
+  },
+  {
+    slug: "lyric-videos",
+    name: "Lyric videos",
+    pageTitle: "Lyric videos and Spotify Canvas loops",
+    summary:
+      "Lyric videos, Spotify Canvas loops and animated cover art for artists and labels, made by freelance motion designer Toby Johnson in Lincoln, UK.",
+    serviceType: "Lyric video production",
+    intro: [
+      "I make lyric videos, release animations, Spotify Canvas loops and Apple Music animated cover art for artists and labels. I started in 2018 art directing my own releases as a signed artist, then spent two years in-house at Marathon Music Group.",
+      "Recent lyric videos include a terminal print-out look for Common Request's Liar Liar, with the lyrics threaded through scrolling code, and a lighter turning slowly in Blender for Joshua Baraka's Wrong Places. Release animations are cut down into Canvas loops and animated covers, as with Joshua Baraka's Recess.",
+      "Timing lyrics by hand is the slowest part of the job, so I built LyriSync: it syncs lyrics to a track and sends them into After Effects as real text layers.",
+    ],
+    items: [
+      "Lyric videos",
+      "Release animations",
+      "Spotify Canvas loops",
+      "Apple Music animated cover art",
+      "Animated typography",
+      "Social cuts",
+    ],
+    projects: ["liar-liar", "jb-wrong-places", "baraka-loop", "falling-on-sky"],
+    faqs: [
+      "Do you make lyric videos, Spotify Canvas loops and animated cover art?",
+      "How does a project start?",
+    ],
+  },
+  {
+    slug: "graphic-design",
+    name: "Graphic design",
+    pageTitle: "Freelance graphic designer in the UK",
+    summary:
+      "Freelance graphic designer in Lincoln, UK: campaign artwork, release artwork, posters, packaging and identity for brands, artists, labels and agencies.",
+    serviceType: "Graphic design",
+    intro: [
+      "I'm Toby Johnson, a freelance graphic designer in Lincoln, working remotely for brands, artists, labels and agencies, mostly in Photoshop and Illustrator, with Blender for 3D elements.",
+      "On campaigns that means lead artwork and its rollout, such as Brighton Dome's Together We Stand: one visual carrying four labels and three headline acts across announce, web and print. For artists and labels it means release artwork, tour and gig posters and social assets. For products, identity and packaging, as with Offcut's clocks made from reclaimed chapel floorboards.",
+      "When a campaign needs it, the same artwork is cut into motion for social.",
+    ],
+    items: [
+      "Campaign artwork",
+      "Release artwork",
+      "Posters & print",
+      "Packaging",
+      "Social & digital",
+      "Editorial",
+      "Brand identity",
+      "Campaign rollouts",
+    ],
+    projects: ["together-we-stand", "jgrrey", "grumble", "offcut", "filtered-gig", "wonderkid"],
+    faqs: [
+      "Do you work with agencies and studios?",
+      "What software do you use?",
+      "How does a project start?",
+    ],
+  },
+  {
+    slug: "3d-product-rendering",
+    name: "3D product rendering",
+    pageTitle: "3D product renders and animation in Blender",
+    summary:
+      "Freelance 3D designer in Lincoln, UK: product renders, packshots, product animation and built scenes in Blender, for brands and agencies.",
+    serviceType: "3D product rendering",
+    intro: [
+      "I model, texture, light and animate products in Blender, then composite in After Effects where a piece needs it. It's for campaigns that need more than supplied photography: product renders and packshots, packaging visuals, built scenes and product animation.",
+      "Recent work includes the Twelfth Man coin for Angel & Anchor, a silver referee's coin modelled and animated for its collaboration coffee with Cult, and a slow rotating cycle of Pulse Audio's in-ear headphones. Self-initiated studies, including Huel's bottle and the original Game Boy, are labelled as such.",
+    ],
+    items: [
+      "3D product renders",
+      "Packshots",
+      "Product animation",
+      "3D modelling",
+      "Materials & texturing",
+      "Lighting",
+      "Scene design",
+      "Packaging visualisation",
+      "Sculpting",
+    ],
+    projects: ["twelfth-man", "headphone-animation", "health-plus", "phone-booth", "huel-render", "gameboy-render"],
+    faqs: [
+      "Can you do 3D product renders and packshots?",
+      "Do you work with agencies and studios?",
+      "How does a project start?",
+    ],
   },
 ];

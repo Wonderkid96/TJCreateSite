@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectMedia } from "@/components/ProjectModal";
-import { hasVideoEntry, projectAttribution } from "@/lib/portfolio";
+import { hasVideoEntry, projectAttribution, stillImage } from "@/lib/portfolio";
 import { PROJECTS, type Project } from "@/lib/content";
-import { FALLING_FIRST_FRAME } from "@/lib/falling-frames";
 import { CONTACT_EMAIL, ORG_ID, PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,6 +23,13 @@ const DISCIPLINE_LABEL: Record<Discipline, string> = {
 // One closing line per discipline, naming the deliverables people search
 // for. Every item here is on the services list; nothing is promised that the
 // site does not already offer.
+// Each discipline's own service page (SERVICE_PAGES in content.ts).
+const SERVICE_PAGE: Record<Discipline, string> = {
+  graphic: "/services/graphic-design",
+  motion: "/services/motion-design",
+  "3d": "/services/3d-product-rendering",
+};
+
 const CLOSING_LINE: Record<Discipline, string> = {
   graphic:
     "Need something similar? I take on campaign artwork, posters, packaging and release artwork for brands, artists, labels and agencies, remote from Lincoln.",
@@ -53,8 +59,6 @@ const pageTitle = (project: Project) => project.pageTitle ?? project.title;
 const description = (project: Project) => project.summary ?? project.blurb;
 const absolute = (path: string) => `${SITE_URL}${path}`;
 const shareImage = (project: Project) => `${SITE_URL}/og/${project.slug}.jpg`;
-const stillImage = (project: Project) =>
-  project.image ?? project.videoPoster ?? (project.kind === "falling" ? FALLING_FIRST_FRAME : undefined);
 
 export function generateStaticParams() {
   return PROJECTS.map(({ slug }) => ({ slug }));
@@ -244,8 +248,8 @@ export default async function ProjectPage({ params }: Props) {
               <a href={enquiryUrl} className="inline-block underline underline-offset-4">
                 Enquire about a project
               </a>
-              <Link href="/#services" className="inline-block underline underline-offset-4">
-                What I do
+              <Link href={SERVICE_PAGE[kind]} className="inline-block underline underline-offset-4">
+                More {DISCIPLINE_LABEL[kind]}<span className="sr-only"> services</span>
               </Link>
             </div>
           </div>

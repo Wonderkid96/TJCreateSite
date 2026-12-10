@@ -1,4 +1,5 @@
 import type { Project } from "./content";
+import { FALLING_FIRST_FRAME } from "./falling-frames";
 
 // A compact opening selection spanning campaign, identity, motion and 3D.
 // All projects remain available through the discipline and All work filters.
@@ -22,4 +23,9 @@ export function projectAttribution(project: Project) {
   if (project.client === "TJCreate") return { label: "Project type", value: "Self-initiated" };
   if (["Toby Johnson", "Wonderkid"].includes(project.client)) return { label: "Project type", value: "Personal project" };
   return { label: "Client / collaborator", value: project.client };
+}
+
+/** The project's still: its image, video poster, or the falling piece's first frame. */
+export function stillImage(project: Project) {
+  return project.image ?? project.videoPoster ?? (project.kind === "falling" ? FALLING_FIRST_FRAME : undefined);
 }

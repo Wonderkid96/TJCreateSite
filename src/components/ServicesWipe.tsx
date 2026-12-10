@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useMediaQuery } from "@/lib/use-media-query";
+import Link from "next/link";
 import { SERVICES } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 
@@ -202,7 +203,12 @@ function PanelFace({
           className="font-display uppercase text-[clamp(2.2rem,7vw,5.5rem)] leading-[0.9] tracking-tight"
           style={{ minHeight: compact ? undefined : TITLE_SLOT }}
         >
-          {service.title}.
+          {/* The title links to the service's own page. A separate link
+              below the capabilities overflowed the full-height panel on
+              768px-tall screens; the title costs no extra space. */}
+          <Link href={`/services/${service.slug}`} className="transition-colors hover:text-accent focus-visible:text-accent">
+            {service.title}.
+          </Link>
         </h3>
         <p
           className="mt-6 max-w-xl text-lg leading-relaxed"

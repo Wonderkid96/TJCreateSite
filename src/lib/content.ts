@@ -58,6 +58,32 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "shipaton-2026",
+    title: "Shipaton 2026",
+    client: "RevenueCat via Klutch Studio",
+    year: "2026",
+    category: "Motion",
+    tags: ["Launch film", "Event", "Tech"],
+    blurb:
+      "Launch film for Shipaton 2026, RevenueCat's mobile app hackathon, made white-label through Klutch Studio. Fifty seconds had to carry a lot: $1,000,000 in prizes, a run from August 1 to September 30, weekly livestreams, more than 20 award categories, a city roll call from Tokyo to Buenos Aires, and The Shippies in New York, with winning apps shown in Times Square. I animated it in After Effects from Klutch's artwork, keeping Shippy, the event's mascot, and the type in constant motion so each fact hands over to the next without a stop. Delivered as a 16:9 master and a square cut for social, alongside seven sponsor films.",
+    pageTitle: "Shipaton 2026 launch film for RevenueCat",
+    summary:
+      "Launch film for RevenueCat's Shipaton 2026 hackathon via Klutch Studio: 50 seconds of After Effects motion covering prizes, categories and The Shippies.",
+    tools: ["After Effects"],
+    published: "2026-12-10",
+    videoDuration: 50,
+    // The grid tile plays the square cut; the quick view and project page
+    // play the 16:9 master (with its soundtrack) at its own shape.
+    video: "/work/imported/motion/shipaton-2026-1x1.mp4",
+    videoPoster: "/work/imported/posters-video/shipaton-2026-1x1.webp",
+    modalVideo: "/work/imported/motion/shipaton-2026-16x9.mp4",
+    image: "/work/imported/posters-video/shipaton-2026-16x9.webp",
+    alt: "Shipaton 2026 title card: The world's biggest mobile hackathon in white and orange type beside Shippy the astronaut mascot, with Shipaton and RevenueCat logos on deep purple",
+    kind: "hover-video",
+    mediaAspectRatio: 16 / 9,
+    bg: "#3c344f",
+  },
+  {
     slug: "twelfth-man",
     title: "Twelfth Man",
     client: "Angel & Anchor × Cult",

@@ -65,10 +65,10 @@ export const PROJECTS: Project[] = [
     category: "Motion",
     tags: ["Launch film", "Event", "Tech"],
     blurb:
-      "Launch film for Shipaton 2026, RevenueCat's mobile app hackathon, made white-label through Klutch Studio. Fifty seconds had to carry a lot: $1,000,000 in prizes, a run from August 1 to September 30, weekly livestreams, more than 20 award categories, a city roll call from Tokyo to Buenos Aires, and The Shippies in New York, with winning apps shown in Times Square. I animated it in After Effects from Klutch's artwork, keeping Shippy, the event's mascot, and the type in constant motion so each fact hands over to the next without a stop. Delivered as a 16:9 master and a square cut for social, alongside seven sponsor films.",
+      "Launch film for Shipaton 2026, RevenueCat's mobile app hackathon, produced white-label through Klutch Studio. Animated in After Effects from Klutch's artwork, the 50-second film sets out the scale of the event: a $1,000,000 prize pool, more than 20 award categories, weekly livestreams and The Shippies awards in New York, with winning apps shown in Times Square. Shippy, the event's mascot, carries the film from section to section without a break in the motion. Delivered as a 16:9 master and a 1:1 social cut, alongside seven sponsor editions.",
     pageTitle: "Shipaton 2026 launch film for RevenueCat",
     summary:
-      "Launch film for RevenueCat's Shipaton 2026 hackathon via Klutch Studio: 50 seconds of After Effects motion covering prizes, categories and The Shippies.",
+      "Launch film for RevenueCat's Shipaton 2026 hackathon, animated in After Effects for Klutch Studio: a 16:9 master, square social cut and seven sponsor editions.",
     tools: ["After Effects"],
     published: "2026-12-10",
     videoDuration: 50,

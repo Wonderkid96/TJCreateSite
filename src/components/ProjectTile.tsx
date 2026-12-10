@@ -65,7 +65,7 @@ function ProjectTile({
   // tiles each running their own scroll-progress tracker, mobile native
   // scroll + JS-driven transforms get out of sync and the parallax visibly
   // judders. Touch and reduced-motion users get a static media layer.
-  const enableParallax = !isTouchDevice && !prefersReducedMotion;
+  const enableParallax = !isTouchDevice && !prefersReducedMotion && !project.noParallax;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

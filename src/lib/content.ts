@@ -54,6 +54,12 @@ export type Project = {
   focal?: string;
   /** Video plays forward → reverse → forward (no loop reset jump). */
   pingPong?: boolean;
+  /**
+   * Keep the grid tile's media still while scrolling. Parallax scales the
+   * media past the tile edges, which clips finished square cuts whose type
+   * and logos sit close to the frame edge.
+   */
+  noParallax?: boolean;
 };
 
 export const PROJECTS: Project[] = [
@@ -80,6 +86,7 @@ export const PROJECTS: Project[] = [
     image: "/work/imported/posters-video/shipaton-2026-16x9.webp",
     alt: "Shipaton 2026 title card: The world's biggest mobile hackathon in white and orange type beside Shippy the astronaut mascot, with Shipaton and RevenueCat logos on deep purple",
     kind: "hover-video",
+    noParallax: true,
     mediaAspectRatio: 16 / 9,
     bg: "#3c344f",
   },

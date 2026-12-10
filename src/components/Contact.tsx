@@ -18,18 +18,7 @@ export default function Contact() {
     >
       <div className="mx-auto grid w-full max-w-7xl gap-12 md:grid-cols-2 md:items-start md:gap-20">
         <div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-paper/60">
-            <span>Let&apos;s make something</span>
-            <span className="inline-flex items-center gap-2 text-paper/75">
-              <span aria-hidden className="relative inline-flex h-1.5 w-1.5 shrink-0">
-                <span className="absolute inset-0 animate-ping rounded-full opacity-70" style={{ backgroundColor: "var(--signal)" }} />
-                <span className="relative inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--signal)" }} />
-              </span>
-              Available for work
-            </span>
-          </div>
-
-          <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email ${CONTACT_EMAIL}`} className="group mt-6 block w-fit md:mt-8">
+          <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email ${CONTACT_EMAIL}`} className="group block w-fit">
             <motion.h2
               initial={reduced ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}

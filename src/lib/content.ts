@@ -644,8 +644,12 @@ export const OWN_PRODUCTS = [
        the terms that page is trying to rank for. This is the one outbound
        link to LyriSync from an established domain, so it is worth spending
        on words rather than on a URL. Fits the 672px (max-w-2xl) column at
-       10px mono with 0.2em tracking, so it stays on one line. */
-    linkLabel: "Sync lyrics for After Effects",
+       10px mono with 0.2em tracking, so it stays on one line.
+       2026-11-26: matched to the home page's registered keyword ("sync
+       lyrics to a song", LyriSync docs/seo/keywords.json). It read "Sync
+       lyrics for After Effects", which is /after-effects' subject, and that
+       page has its own deep link below. */
+    linkLabel: "Sync lyrics to a song",
     /* Deep links, added 2026-09-04, and the reason is measured rather than
        general SEO hygiene. Until now every link here pointed at the apex
        domain, and Search Console showed exactly one LyriSync page indexed --
@@ -666,14 +670,16 @@ export const OWN_PRODUCTS = [
        these pointing at apex lyrisync.com: www 308-redirects, so a www link
        spends the hop for nothing. Four is the ceiling -- this is the
        smallest section on the page by design and a link list that outgrows
-       the blurb above it is the tail wagging the dog. */
+       the blurb above it is the tail wagging the dog.
+       2026-11-26: each label is its target page's registered keyword in
+       LyriSync's docs/seo/keywords.json. Change one there, change it here. */
     deepLinks: [
       {
-        label: "After Effects",
+        label: "After Effects lyrics plugin",
         url: "https://lyrisync.com/after-effects",
       },
       {
-        label: "SRT lyrics generator",
+        label: "Lyrics to SRT",
         url: "https://lyrisync.com/srt-lyrics-generator",
       },
       {
@@ -681,7 +687,7 @@ export const OWN_PRODUCTS = [
         url: "https://lyrisync.com/lrc-generator",
       },
       {
-        label: "Karaoke lyrics",
+        label: "Karaoke lyrics generator",
         url: "https://lyrisync.com/karaoke-lyrics-generator",
       },
     ],

@@ -129,7 +129,7 @@ const structuredData = {
       alternateName: "TJCreate",
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image.jpg`,
-      jobTitle: "Graphic & Motion Designer",
+      jobTitle: "Freelance Graphic & Motion Designer",
       description: SITE_DESC,
       email: CONTACT_EMAIL,
       worksFor: { "@id": ORG_ID },
@@ -152,10 +152,18 @@ const structuredData = {
         "Album artwork",
         "Lyric videos",
         "Spotify Canvas",
+        "Animated cover art",
         "Logo animation",
+        "Launch films",
+        "Social video",
+        "LED screen visuals",
+        "3D animation",
         "Typography",
         "After Effects",
         "Blender",
+        "Photoshop",
+        "Illustrator",
+        "Premiere Pro",
       ],
       // Music profiles tie the designer to the musician Toby Johnson as one
       // entity for name searches.
@@ -174,7 +182,9 @@ const structuredData = {
       image: `${SITE_URL}/opengraph-image.jpg`,
       logo: `${SITE_URL}/icon.svg`,
       email: CONTACT_EMAIL,
-      areaServed: { "@type": "Country", name: "United Kingdom" },
+      // Based in the UK, working remotely for clients abroad (RevenueCat,
+      // Replit, JetBrains), so the service area is not only the UK.
+      areaServed: [{ "@type": "Country", name: "United Kingdom" }, { "@type": "Place", name: "Worldwide" }],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lincoln",
@@ -217,6 +227,15 @@ const structuredData = {
       operatingSystem: "Web",
       description:
         "Times your own lyrics against your own track and sends them into After Effects as real text layers. Also exports SRT, WebVTT, LRC and ASS karaoke.",
+      // The official profiles lyrisync.com declares on this same @id
+      // (webapp/src/lib/seo.ts OFFICIAL_PROFILES there), so both sites
+      // describe one entity and it stays apart from the unrelated
+      // lyrisync.ovokacho.com. Add a profile here only once LyriSync does.
+      sameAs: [
+        "https://exchange.adobe.com/apps/cc/205848",
+        "https://www.youtube.com/@Lyrisynctool",
+        "https://www.instagram.com/itslyrisync/",
+      ],
       author: { "@id": PERSON_ID },
       publisher: { "@id": ORG_ID },
     },

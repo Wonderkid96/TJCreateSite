@@ -50,6 +50,7 @@ test.describe("SEO surfaces", () => {
       `/og/${PROJECT}.jpg`,
       "/sitemap.xml",
       "/llms.txt",
+      "/llms-full.txt",
       "/robots.txt",
       "/manifest.webmanifest",
       "/.well-known/security.txt",
@@ -70,6 +71,12 @@ test.describe("SEO surfaces", () => {
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).toContain("# TJCreate");
     expect(llms).toContain(`/projects/${PROJECT}`);
+    expect(llms).toContain("/llms-full.txt");
+
+    // The full file carries every project's complete write-up, not the summary.
+    const llmsFull = await (await request.get("/llms-full.txt")).text();
+    expect(llmsFull).toContain(`### [`);
+    expect(llmsFull).toContain(`/projects/${PROJECT}`);
 
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain("Sitemap:");

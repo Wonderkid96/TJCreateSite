@@ -3,13 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectMedia } from "@/components/ProjectModal";
 import { hasVideoEntry, projectAttribution, stillImage } from "@/lib/portfolio";
-import { PROJECTS, type Project } from "@/lib/content";
+import { PROJECTS, SERVICE_PAGES, type Project } from "@/lib/content";
 import { CONTACT_EMAIL, ORG_ID, PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// The gallery's "Graphic" filter groups these four categories; related work
-// and the closing line use the same grouping, so a poster points at posters.
+// Match the gallery’s graphic filter when selecting related projects.
 const GRAPHIC_CATEGORIES: Project["category"][] = ["Graphic", "Identity", "Print", "Music"];
 
 type Discipline = "graphic" | "motion" | "3d";
@@ -20,24 +19,19 @@ const DISCIPLINE_LABEL: Record<Discipline, string> = {
   "3d": "3D design",
 };
 
-// One closing line per discipline, naming the deliverables people search
-// for. Every item here is on the services list; nothing is promised that the
-// site does not already offer.
-// Each discipline's own service page (SERVICE_PAGES in content.ts).
-const SERVICE_PAGE: Record<Discipline, string> = {
-  graphic: "/services/graphic-design",
-  motion: "/services/motion-design",
-  "3d": "/services/3d-product-rendering",
+const DEFAULT_SERVICE: Record<Discipline, string> = {
+  graphic: "graphic-design",
+  motion: "motion-design",
+  "3d": "3d-product-rendering",
 };
 
-const CLOSING_LINE: Record<Discipline, string> = {
-  graphic:
-    "Need something similar? I take on campaign artwork, posters, packaging and release artwork for brands, artists, labels and agencies, remote from Lincoln.",
-  motion:
-    "Need something similar? I make lyric videos, release animations, Spotify Canvas loops, logo animations and social cuts for artists, labels, brands and agencies, remote from Lincoln.",
-  "3d":
-    "Need something similar? I build 3D product renders, packshots, product animation and full scenes in Blender for brands and agencies, remote from Lincoln.",
-};
+function projectService(project: Project) {
+  const matches = SERVICE_PAGES.filter((page) => page.projects.includes(project.slug));
+  // Music releases and product animation have more specific pages than motion design.
+  return matches.find((page) => page.slug !== "motion-design")
+    ?? matches[0]
+    ?? SERVICE_PAGES.find((page) => page.slug === DEFAULT_SERVICE[discipline(project)])!;
+}
 
 function getProject(slug: string) {
   const project = PROJECTS.find((item) => item.slug === slug);
@@ -179,7 +173,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   const nextProject = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
   const related = relatedProjects(project);
-  const kind = discipline(project);
+  const service = projectService(project);
   const attribution = projectAttribution(project);
   const enquiryUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Project enquiry: ${project.title}`)}`;
 
@@ -243,13 +237,12 @@ export default async function ProjectPage({ params }: Props) {
               Project overview
             </h2>
             <p className="mt-3 text-base leading-relaxed">{project.blurb}</p>
-            <p className="mt-5 text-base leading-relaxed text-ink/80">{CLOSING_LINE[kind]}</p>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               <a href={enquiryUrl} className="inline-block underline underline-offset-4">
                 Enquire about a project
               </a>
-              <Link href={SERVICE_PAGE[kind]} className="inline-block underline underline-offset-4">
-                More {DISCIPLINE_LABEL[kind]}<span className="sr-only"> services</span>
+              <Link href={`/services/${service.slug}`} className="inline-block underline underline-offset-4">
+                Explore {service.name.startsWith("3D") ? service.name : service.name.toLowerCase()}
               </Link>
             </div>
           </div>
@@ -259,7 +252,7 @@ export default async function ProjectPage({ params }: Props) {
           {related.length > 0 && (
             <>
               <h2 className="font-mono text-xs uppercase tracking-widest text-muted">
-                More {DISCIPLINE_LABEL[kind]}
+                More {DISCIPLINE_LABEL[discipline(project)]}
               </h2>
               <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
                 {related.map((other) => (

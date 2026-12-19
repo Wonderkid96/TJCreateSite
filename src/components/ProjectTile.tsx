@@ -280,7 +280,11 @@ function ProjectTile({
     <button
       ref={ref}
       type="button"
-      onClick={onOpen}
+      onClick={(event) => {
+        // Safari does not focus a tapped button. Remember the opener before the modal mounts.
+        event.currentTarget.focus({ preventScroll: true });
+        onOpen?.();
+      }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       // Keyboard parity: focus mirrors hover so tab users get the same

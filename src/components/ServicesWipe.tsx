@@ -126,6 +126,7 @@ export default function ServicesWipe() {
             theme={THEMES[i % THEMES.length]}
             index={i}
             shown={shown[i]}
+            active={shown[i] && !shown[i + 1]}
           />
         ))}
       </div>
@@ -138,16 +139,17 @@ interface WipePanelProps {
   theme: PanelTheme;
   index: number;
   shown: boolean;
+  active: boolean;
 }
 
-function WipePanel({ service, theme, index, shown }: WipePanelProps) {
+function WipePanel({ service, theme, index, shown, active }: WipePanelProps) {
   // Panel 0 is the visible base; the rest wipe in from the bottom via a
   // time-based eased clip. initial={false} means nothing animates on mount —
   // the wipe only plays when `shown` actually flips as the trigger passes.
   return (
     <motion.div
       className="absolute inset-0"
-      inert={!shown}
+      inert={!active}
       style={{ zIndex: index }}
       initial={false}
       animate={{ clipPath: shown ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)" }}
@@ -232,7 +234,11 @@ function PanelFace({
                   className="inline-block h-1 w-1 shrink-0 rounded-full"
                   style={{ backgroundColor: theme.accent }}
                 />
-                {it}
+                {service.slug === "motion-design" && it === "Lyric videos" ? (
+                  <Link href="/services/lyric-videos" className="underline underline-offset-4">
+                    {it}
+                  </Link>
+                ) : it}
               </li>
             ))}
           </ul>

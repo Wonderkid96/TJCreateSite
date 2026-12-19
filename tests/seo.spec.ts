@@ -25,6 +25,8 @@ test.describe("SEO surfaces", () => {
     const faq = all.find((g) => g["@type"] === "FAQPage");
     expect(faq?.mainEntity?.length ?? 0).toBeGreaterThan(5);
     expect(await page.locator("h1").count()).toBe(1);
+    await expect(page.locator("#services a[href='/services/lyric-videos']")).toHaveText("Lyric videos");
+    await expect(page.locator('link[rel="describedby"]')).toHaveAttribute("href", "/llms.txt");
     await expect(page.locator("#faq details").first()).toBeVisible();
   });
 
@@ -88,7 +90,7 @@ test.describe("SEO surfaces", () => {
       ["/work", "/#work"],
       ["/services", "/#services"],
       ["/contact", "/#contact"],
-      ["/packages/packshots", "/#contact"],
+      ["/packages/packshots", "/services/3d-product-rendering"],
     ]) {
       const res = await request.get(from, { maxRedirects: 0 });
       expect([301, 307, 308], from).toContain(res.status());

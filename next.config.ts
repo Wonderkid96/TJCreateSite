@@ -34,9 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/faq", destination: "/#faq", permanent: true },
-      // The packshot packages page was a redirect() page; a config redirect
-      // is a 308 instead of a 307 and needs no route to build.
-      { source: "/packages/packshots", destination: "/#contact", permanent: true },
+      { source: "/packages/packshots", destination: "/services/3d-product-rendering", permanent: true },
       { source: "/packages", destination: "/#services", permanent: true },
       /* The blog is gone and nothing replaced it, so these land on the
          homepage. Listed individually AND caught by the wildcard: the three

@@ -159,7 +159,7 @@ export default async function ServicePageRoute({ params }: Props) {
             const still = project.videoPoster ?? stillImage(project);
             return (
               <li key={project.slug}>
-                <Link href={`/projects/${project.slug}`} className="group block">
+                <Link href={`/projects/${project.slug}`} className="group block" aria-labelledby={`work-${project.slug}`}>
                   <div className="relative aspect-square overflow-hidden rounded-[2px]" style={{ background: project.bg ?? "#0a0a0a" }}>
                     {still && (
                       <Image
@@ -172,9 +172,12 @@ export default async function ServicePageRoute({ params }: Props) {
                       />
                     )}
                   </div>
-                  <p className="mt-3 font-display text-lg leading-tight group-hover:text-accent md:text-xl">{project.title}</p>
-                  <p className="mt-1 text-sm text-ink/70">{projectAttribution(project).value}</p>
+                  <p id={`work-${project.slug}`} className="mt-3 font-display text-lg leading-tight group-hover:text-accent md:text-xl">{project.title}</p>
                 </Link>
+                <p className="mt-1 text-sm text-ink/70">{projectAttribution(project).value}</p>
+                {project.cardCaption && (
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">{project.cardCaption}</p>
+                )}
               </li>
             );
           })}

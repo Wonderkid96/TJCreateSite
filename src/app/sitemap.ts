@@ -4,10 +4,8 @@ import { hasVideoEntry } from "@/lib/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 // Content dates are changed deliberately, never stamped with build time.
-// The 2026-12-10 release added Shipaton 2026, the service pages and links
-// to them from every project page, so one date covers the lot until the next
-// content change.
-const CONTENT_LAST_UPDATED = "2026-12-10";
+// Home, service and project pages received new portfolio copy or links.
+const CONTENT_LAST_UPDATED = "2026-12-19";
 
 // Next (16.4) writes the video title and description into the XML verbatim,
 // so an "&" in a project title breaks the whole sitemap. Escape them here.

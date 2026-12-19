@@ -82,8 +82,6 @@ export default function ShowreelHero() {
       // bottom scrim to hold legibility. bg-ink is just the pre-load ground.
       className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink text-paper"
     >
-      <h1 className="sr-only">Toby Johnson, freelance graphic and motion designer in Lincoln</h1>
-
       {/* Blurred poster backdrop: fills the portrait frame without downloading
           and decoding a second copy of the showreel. Same src and sizes as
           the poster below, so it is one request. Desktop remains full-bleed. */}
@@ -134,11 +132,13 @@ export default function ShowreelHero() {
 
       {/* Statement overlaid on the footage, bottom-left. */}
       <div className="hero-introduction absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
-        <p className="max-w-xl text-base leading-snug text-paper md:text-lg">
-          I’m Toby, a freelance graphic and motion designer based in Lincoln.
-          I work across campaign artwork, motion and 3D for brands, artists
-          and agencies.
-        </p>
+        <div className="max-w-xl text-base leading-snug text-paper md:text-lg">
+          <h1>I’m Toby Johnson, a freelance graphic and motion designer based in Lincoln, UK.</h1>
+          <p className="mt-1">
+            I make campaign artwork, motion graphics and 3D product visuals for brands,
+            artists and agencies.
+          </p>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-2.5 md:mt-7 md:gap-3">
           <HeroButton href="#work" label="View work" />

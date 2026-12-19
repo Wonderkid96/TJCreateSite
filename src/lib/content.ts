@@ -6,6 +6,8 @@ export type Project = {
   category: "Graphic" | "Motion" | "3D" | "Identity" | "Print" | "Music";
   tags: string[];
   blurb: string;
+  /** Short detail for selected-work cards on service pages. */
+  cardCaption?: string;
   /**
    * One or two sentences, third person, under 160 characters: the project
    * page's meta description and the schema description. The blurb is too long
@@ -70,6 +72,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     category: "Motion",
     tags: ["Launch film", "Event", "Tech"],
+    cardCaption: "A 50-second launch film with a square social cut and seven sponsor editions.",
     blurb:
       "Launch film for Shipaton 2026, RevenueCat's mobile app hackathon, produced white-label through Klutch Studio. Animated in After Effects from Klutch's artwork, the 50-second film sets out the scale of the event: a $1,000,000 prize pool, more than 20 award categories, weekly livestreams and The Shippies awards in New York, with winning apps shown in Times Square. Shippy, the event's mascot, carries the film from section to section without a break in the motion. Delivered as a 16:9 master and a 1:1 social cut, alongside seven sponsor editions.",
     pageTitle: "Shipaton 2026 launch film for RevenueCat",
@@ -97,6 +100,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     category: "3D",
     tags: ["3D", "Motion", "Coffee"],
+    cardCaption: "A silver referee’s coin modelled in Blender for the Twelfth Man coffee launch.",
     blurb:
       "3D coin animation commissioned by Angel & Anchor for Twelfth Man, its collaboration coffee with Cult celebrating the studio's 12th birthday. The concept borrows from football's twelfth man: the supporters behind the team, reflecting the studio's support for its clients. I modelled, textured, lit and animated a silver referee's coin in Blender using Angel & Anchor's supplied artwork, then composited and graded the flip in After Effects for social and carousel content.",
     pageTitle: "Twelfth Man 3D coin animation for Angel & Anchor",
@@ -120,6 +124,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     category: "Print",
     tags: ["Poster", "Event"],
+    cardCaption: "A colourful 3D block system built for posters, web and social.",
     blurb:
       "Lead campaign artwork for Brighton Dome's Together We Stand, a four-label collaboration (New Soil, Bridge The Gap, Jazz Re:freshed, Women in Jazz) featuring Balimaya Project, corto.alto and Rebecca Vasmant Live Ensemble. The brief: one visual strong enough to carry four label identities and three headline acts without leaning on any of them. Built as a 3D block system in modern colour, with a motion variant cut for social. Used across announce, web, print distro and Brighton Dome's wider poster runs.",
     pageTitle: "Together We Stand poster for Brighton Dome",
@@ -140,6 +145,7 @@ export const PROJECTS: Project[] = [
     year: "2021",
     category: "Graphic",
     tags: ["Campaign", "Photography"],
+    cardCaption: "A broken 3D sign composited over a desolate Lincolnshire film shoot.",
     blurb:
       "Campaign artwork for The Pylons' Grumble, built from a film shoot on location in Lincolnshire. Composited in Photoshop with a 3D-sculpted sign rig holding a broken title above a desolate backdrop. Designed to feel half-abandoned, half-forgotten. Used across release banners and artist profile imagery.",
     pageTitle: "Grumble campaign artwork for The Pylons",
@@ -159,6 +165,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     category: "Graphic",
     tags: ["Poster", "Music"],
+    cardCaption: "Floating 3D moons flattened into a blueprint indigo tour poster.",
     blurb:
       "Tour poster for Jgrrey's \"Playing gigs just so I can see you\" run, advertising her Radio 1 Big Weekend slot, Bristol's Dot to Dot and Last Time Out, Leeds. Floating moons built as 3D spheres in Blender, run through Photoshop threshold and gradients to sit flat against the blueprint indigo. Heavy stock print.",
     pageTitle: "Jgrrey tour poster, blueprint indigo print",
@@ -178,6 +185,7 @@ export const PROJECTS: Project[] = [
     year: "2022",
     category: "Motion",
     tags: ["Motion", "Release"],
+    cardCaption: "A rotoscoped fall through the sky, used for artwork and animated covers.",
     blurb:
       "Release animation for my single Your Cries, self-released in 2022. The plan was a music video of a body falling gracefully through the sky. With no budget for that, I leaned a chair back in the studio, filmed myself falling off it, and rotoscoped the footage in After Effects. That single take carried the whole release: the still became the artwork, the rotoscoped loop became the Spotify Canvas and the Apple Music animated cover art.",
     pageTitle: "Your Cries release animation and Spotify Canvas",
@@ -196,6 +204,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     category: "Graphic",
     tags: ["Poster", "Music"],
+    cardCaption: "Heavy teal type follows the spiral of a stirred coffee on an A3 poster.",
     blurb:
       "Gig poster for a Filtered night at Angel Coffee House in Lincoln. I named the event, branded it, and played it. The type is built around the spiral of a stirred coffee, tying the music to the room it ran in. Teal ink, heavy type, A3.",
     pageTitle: "Filtered gig poster, Lincoln",
@@ -214,6 +223,7 @@ export const PROJECTS: Project[] = [
     year: "2021",
     category: "Identity",
     tags: ["Identity", "Packaging"],
+    cardCaption: "Marks and packaging built around clocks made from reclaimed chapel floorboards.",
     blurb:
       "Identity and packaging for Offcut, a small Herefordshire workshop building clocks from the floorboards of a decommissioned chapel in Leintwardine. The brand had to carry the provenance of the wood without leaning sentimental. Marks, packaging and printed collateral were built around that single material story. Offcut now ships timepieces across the UK from the same workshop.",
     pageTitle: "Offcut identity and packaging design",
@@ -232,6 +242,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "3D",
     tags: ["3D", "Product"],
+    cardCaption: "A self-initiated supplement bottle study with suspended capsules.",
     blurb:
       "Self-initiated 3D product render for Health Plus, a concept supplement brand. Modelled, textured and lit in Blender.",
     pageTitle: "Health Plus 3D product render in Blender",
@@ -252,6 +263,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "Motion",
     tags: ["Motion", "Lyric Video"],
+    cardCaption: "Lyrics threaded through scrolling code, with glitch and displacement effects.",
     blurb:
       "Lyric video for Common Request's Liar Liar. Built around the look of a terminal print-out, with the lyrics threaded through continuous scrolling code. The code isn't filler. It echoes the words and themes of the track, so phrases keep surfacing as the video plays. Heavy motion: glitch, overlays, displacements. After Effects.",
     pageTitle: "Liar Liar lyric video for Common Request",
@@ -295,6 +307,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     category: "Motion",
     tags: ["Motion", "3D", "Product"],
+    cardCaption: "A slow rotating cycle showing the sculpted form and materials of the earbuds.",
     blurb:
       "Product animation for Pulse Audio's in-ear headphones. Sculpted, textured, lit and animated in Blender, composited in After Effects. A slow rotating cycle that lets the form and materials carry the piece.",
     pageTitle: "Headphone 3D product animation for Pulse Audio",
@@ -338,6 +351,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "3D",
     tags: ["3D", "Scene"],
+    cardCaption: "A self-initiated street scene with separate daylight and night lighting passes.",
     blurb:
       "Phone booth sculpted and modelled in Blender for an environmental 3D scene challenge. Two lighting passes: one daylit, one at night. The tile flips between them on hover, so the same geometry carries both moods of the same place.",
     pageTitle: "Phone Booth 3D scene, day and night",
@@ -358,6 +372,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "3D",
     tags: ["3D", "Product"],
+    cardCaption: "A self-initiated bottle study, rendered as the product tumbles from a box.",
     blurb:
       "Self-initiated 3D study of Huel's ready-to-drink bottle. Not a client commission. Modelled and rendered in Blender.",
     pageTitle: "Huel bottle 3D product study in Blender",
@@ -373,11 +388,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "baraka-loop",
-    title: "Joshua Baraka",
+    title: "Recess",
     client: "Joshua Baraka",
     year: "2024",
     category: "Motion",
     tags: ["Motion", "Release"],
+    cardCaption: "Torn paper assembles into release artwork for Spotify Canvas and Apple Music.",
     blurb:
       "Release animation for Joshua Baraka's Recess, a seven-track mixtape featuring collaborations with KiDi and Bensoul. Torn paper assembles in 3D space to build the original artwork, animated in After Effects. Rustic and handmade in feel, despite being entirely digital. Used as the Spotify Canvas and the Apple Music animated cover art, and rolled out across the release campaign.",
     pageTitle: "Joshua Baraka Recess release animation",
@@ -400,6 +416,7 @@ export const PROJECTS: Project[] = [
     year: "2022",
     category: "Graphic",
     tags: ["Packaging", "Mockup"],
+    cardCaption: "A typographic label system rendered on a sealed bag for a personal release.",
     blurb:
       "Packaging for Wonderkid, my own producer alias. A typographic label system rendered in-bag, giving a personal release the same finish as a client one.",
     pageTitle: "Wonderkid packaging design",
@@ -418,6 +435,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     category: "Motion",
     tags: ["Motion", "Template"],
+    cardCaption: "A reusable square motion template with replaceable assets, type and timing.",
     blurb:
       "Square-format motion template built for Lilly Era, a label promoting house music. Designed as a recurring system: assets swap in and out cleanly, type and timing adjust without rebuilding the file. Sold as a productised service rather than a one-off.",
     pageTitle: "Carousel motion template for Lilly Era",
@@ -438,6 +456,7 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "3D",
     tags: ["3D", "Product"],
+    cardCaption: "A self-initiated render of the original handheld over colourful retro shapes.",
     blurb:
       "Self-initiated 3D study of the original Game Boy. Not a client commission. Modelled and rendered in Blender.",
     pageTitle: "Game Boy 3D product render in Blender",
@@ -461,6 +480,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     category: "Motion",
     tags: ["Lyric Video", "Motion"],
+    cardCaption: "A rotating lighter with fading lyrics, also used for the looping cover.",
     blurb:
       "Lyric video for Joshua Baraka's Wrong Places. A lighter rotates slowly through the frame with lyrics fading over it, sculpted and animated in Blender with finishing in After Effects. The looping cut ran as the Spotify Canvas and the Apple Music animated cover art, and as the campaign's main social asset. Full video on YouTube.",
     pageTitle: "Wrong Places lyric video for Joshua Baraka",

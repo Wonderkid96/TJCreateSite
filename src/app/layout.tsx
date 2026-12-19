@@ -10,7 +10,7 @@ import RevealObserver from "@/components/RevealObserver";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
 import Nav from "@/components/Nav";
-import { SERVICES } from "@/lib/content";
+import { SERVICE_PAGES } from "@/lib/content";
 import {
   CONTACT_EMAIL,
   MUSIC_PROFILE_URLS,
@@ -191,18 +191,17 @@ const structuredData = {
         addressRegion: "Lincolnshire",
         addressCountry: "GB",
       },
-      // Client-facing design disciplines; product authorship is described separately.
-      serviceType: ["Graphic Design", "Motion Design", "3D Design"],
-      // The three services exactly as the Services section describes them.
+      // Use the same Service identifiers as the dedicated service pages.
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Design services",
-        itemListElement: SERVICES.map((service) => ({
+        itemListElement: SERVICE_PAGES.map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: service.title,
-            description: service.blurb,
+            "@id": `${SITE_URL}/services/${service.slug}#service`,
+            name: service.name,
+            url: `${SITE_URL}/services/${service.slug}`,
             provider: { "@id": ORG_ID },
           },
         })),
@@ -266,6 +265,7 @@ export default function RootLayout({
       className={`${displayFallback.variable} ${sans.variable} ${mono.variable}`}
     >
       <head>
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
         {/* Display face from Adobe Fonts. Preconnect first so the stylesheet
             and the woff2 it points at aren't waiting on two cold TLS
             handshakes — this face paints the nav and every heading. */}

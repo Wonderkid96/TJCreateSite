@@ -442,7 +442,7 @@ function ProjectTile({
     {/* Caption sits beside the button, not inside it: a heading inside a
         button loses its heading semantics, and the title is a real link to
         the project page, which is the crawlable path the grid needs. */}
-    <div className="project-caption">
+    <div className="project-caption" data-no-auto-text-reveal>
       <div className="project-caption-top">
         <h3 className="font-display">
           <Link href={`/projects/${project.slug}`} prefetch={false} className="project-title-link">

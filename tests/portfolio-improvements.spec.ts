@@ -43,15 +43,13 @@ test("work filters select real disciplines and reset without losing project link
   const work = page.locator("#work");
   const filters = page.getByRole("group", { name: "Filter work" });
   await expect(filters).toBeVisible();
-  await expect(filters.getByRole("button", { name: "All work", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(work.locator("a.project-title-link")).toHaveCount(PROJECTS.length);
-  await filters.getByRole("button", { name: "Selected", exact: true }).click();
+  await expect(filters.getByRole("button", { name: "Selected", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(work.locator("a.project-title-link")).toHaveCount(FEATURED_SLUGS.length);
+  await expect(work.getByRole("link", { name: `View all ${PROJECTS.length} projects` })).toHaveAttribute("href", "/work/all");
   const cases = [
     { label: "Graphic", categories: ["Graphic", "Identity", "Print", "Music"] },
     { label: "Motion", categories: ["Motion"] },
     { label: "3D", categories: ["3D"] },
-    { label: "All work", categories: null },
   ];
   for (const { label, categories } of cases) {
     await filters.getByRole("button", { name: label, exact: true }).click();
@@ -64,6 +62,26 @@ test("work filters select real disciplines and reset without losing project link
     expect(await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")))).toEqual(
       expected.map((project) => `/projects/${project.slug}`),
     );
+  }
+  await work.getByRole("link", { name: `View all ${PROJECTS.length} projects` }).click();
+  await expect(page).toHaveURL(/\/work\/all$/);
+  await expect(page.getByRole("button", { name: "All work", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#work a.project-title-link")).toHaveCount(PROJECTS.length);
+});
+
+test("full work index links every project without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    const response = await page.goto("/work/all");
+    expect(response?.status()).toBe(200);
+    const links = page.locator("main a.project-title-link");
+    await expect(links).toHaveCount(PROJECTS.length);
+    const hrefs = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")));
+    expect(hrefs).toEqual(PROJECTS.map((project) => `/projects/${project.slug}`));
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.tjcreate.co.uk/work/all");
+  } finally {
+    await context.close();
   }
 });
 

@@ -72,7 +72,7 @@ const nextConfig: NextConfig = {
         // while revalidating in the background, so repeat visits are instant
         // without pinning a stale file forever (filenames aren't
         // fingerprinted, so immutable would break in-place asset updates).
-        source: "/work/:path*",
+        source: "/work/:path((?!all$).+)",
         headers: [
           {
             key: "Cache-Control",

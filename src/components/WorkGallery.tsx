@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useState } from "react";
 import { PROJECTS, type Project } from "@/lib/content";
 import { FEATURED_SLUGS } from "@/lib/portfolio";
@@ -19,8 +20,8 @@ const PARALLAX = [10, 14, 18, 8, 15, 16, 7, 13, 18];
  * Each tile opens the project modal, or an
  * external link when it has one. No scroll pinning: plain vertical scroll.
  */
-export default function WorkGallery() {
-  const [filter, setFilter] = useState("All work");
+export default function WorkGallery({ archive = false }: { archive?: boolean }) {
+  const [filter, setFilter] = useState(archive ? "All work" : "Selected");
   const visibleProjects = filter === "Selected"
     ? FEATURED_SLUGS.flatMap((slug) => PROJECTS.filter((project) => project.slug === slug))
     : PROJECTS.filter((project) =>
@@ -47,16 +48,18 @@ export default function WorkGallery() {
     <>
       <section
         id="work"
-        aria-label="Selected work"
+        aria-label={archive ? "All work" : "Selected work"}
         className="relative bg-paper py-24 md:py-32"
       >
         <div className="work-heading px-6 md:px-10">
-          <h2 className="section-heading">Selected work<span className="text-accent">.</span></h2>
+          {archive
+            ? <h1 className="section-heading">All work<span className="text-accent">.</span></h1>
+            : <h2 className="section-heading">Selected work<span className="text-accent">.</span></h2>}
           <p className="work-intro">Brand, campaign, motion and 3D.</p>
         </div>
         <div className="work-controls px-6 md:px-10">
           <div role="group" aria-label="Filter work" className="work-filters">
-            {["All work", "Selected", "Graphic", "Motion", "3D"].map((label) => (
+            {(archive ? ["All work", "Selected", "Graphic", "Motion", "3D"] : ["Selected", "Graphic", "Motion", "3D"]).map((label) => (
               <button key={label} type="button" aria-pressed={filter === label}
                 onClick={() => setFilter(label)}>{label}</button>
             ))}
@@ -84,6 +87,11 @@ export default function WorkGallery() {
             </div>
           ))}
         </div>
+        {!archive && <div className="mt-10 px-6 md:px-10">
+          <Link href="/work/all" className="inline-block font-mono text-sm underline underline-offset-4">
+            View all {PROJECTS.length} projects
+          </Link>
+        </div>}
       </section>
 
       {modalWanted && (

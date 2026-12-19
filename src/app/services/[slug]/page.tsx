@@ -138,7 +138,7 @@ export default async function ServicePageRoute({ params }: Props) {
           ))}
           {page.slug === "lyric-videos" && (
             <p>
-              <a href="https://lyrisync.com" className="underline underline-offset-4">
+              <a href="https://lyrisync.com/after-effects" className="underline underline-offset-4">
                 LyriSync, lyric timing for After Effects
               </a>
             </p>
@@ -201,7 +201,7 @@ export default async function ServicePageRoute({ params }: Props) {
           <a href={enquiryUrl} className="inline-block underline underline-offset-4">
             Enquire about a project
           </a>
-          <Link href="/#work" className="inline-block underline underline-offset-4">
+          <Link href="/work/all" className="inline-block underline underline-offset-4">
             All work
           </Link>
         </div>

@@ -367,16 +367,14 @@ html.reveal-mounted [data-reveal].is-visible {
   .work-intro { max-width: none; }
 }
 @media (max-width: 639px) {
-  /* Phones: a two-up tiled grid with short captions. Client and disciplines
-     hold to one line each. */
+  /* Keep agency and collaborator credits readable in the two-column phone grid. */
   .work-grid { gap: 1.75rem .75rem; }
   .work-heading .section-heading { font-size: clamp(1.6rem, 6.2vw, 2.25rem); }
   .project-caption { padding-top: .6rem; }
   .project-caption-top { gap: .5rem; }
   .project-caption h3 { font-size: .95rem; }
-  .project-client, .project-disciplines { margin-top: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .project-client { font-size: .8rem; }
-  .project-disciplines { font-size: 9px; letter-spacing: .08em; }
+  .project-client { margin-top: .2rem; font-size: .8rem; overflow-wrap: anywhere; }
+  .project-disciplines { margin-top: .2rem; font-size: 9px; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .contact-section h2 { font-size: clamp(1.9rem, 7.6vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {

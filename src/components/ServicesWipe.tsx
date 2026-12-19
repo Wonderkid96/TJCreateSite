@@ -42,10 +42,8 @@ const THEMES: PanelTheme[] = [
   { bg: "#ffffff", fg: "#0a0a0a", accent: "#0a0a0a" }, // Paper — 3D
 ];
 
-// Runway height per panel, in svh. Taller means each panel holds fully on
-// screen for longer before the next reveals, so the sequence can't be scrolled
-// past by accident.
-const RUNWAY_PER_PANEL_VH = 130;
+// Keep one screen for the pinned stage and half a screen of scrolling per service.
+const SCROLL_PER_SERVICE_SVH = 50;
 
 // Reveals are TIME-BASED, not scroll-position-linked: crossing a panel's
 // trigger point plays a fixed eased clip animation over REVEAL_DURATION,
@@ -115,7 +113,7 @@ export default function ServicesWipe() {
       role="region"
       aria-label="Services"
       className="relative"
-      style={{ height: `${total * RUNWAY_PER_PANEL_VH}svh` }}
+      style={{ height: `${100 + total * SCROLL_PER_SERVICE_SVH}svh` }}
     >
       <h2 className="sr-only">Services</h2>
       <div className="sticky top-0 h-svh overflow-hidden">

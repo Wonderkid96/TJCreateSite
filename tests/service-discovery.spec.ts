@@ -19,6 +19,7 @@ test("project pages link to the relevant service and retain enquiry", async ({ p
 
 test("service work cards expose project evidence without repeating link names", async ({ page }) => {
   await page.goto("/services/lyric-videos");
+  await expect(page.getByRole("link", { name: "LyriSync, lyric timing for After Effects" })).toHaveAttribute("href", "https://lyrisync.com/after-effects");
   const link = page.getByRole("link", { name: "Wrong Places", exact: true });
   await expect(link).toHaveAttribute("href", "/projects/jb-wrong-places");
   const card = link.locator("..");
@@ -32,6 +33,7 @@ test("covered service panels leave the keyboard navigation order", async ({ page
   test.skip(testInfo.project.name !== "desktop-chromium", "Desktop animated service panels");
   await page.goto("/");
   const services = page.locator("#services");
+  await expect.poll(() => services.evaluate((section) => section.clientHeight / window.innerHeight)).toBeCloseTo(2.5, 1);
   const motion = services.locator('a[href="/services/lyric-videos"]');
   const product = services.locator('a[href="/services/3d-product-rendering"]');
   const canFocus = (link: typeof motion) => link.evaluate((node) => {
@@ -49,4 +51,14 @@ test("covered service panels leave the keyboard navigation order", async ({ page
   await showPanel(0.85);
   await expect.poll(() => canFocus(product)).toBe(true);
   expect(await canFocus(motion)).toBe(false);
+});
+
+test("gallery titles and agency credits are readable with the artwork", async ({ page }) => {
+  await page.goto("/#work");
+  const tile = page.locator(".work-cell").filter({ has: page.getByRole("link", { name: "Shipaton 2026", exact: true }) });
+  const credit = tile.locator(".project-client");
+  await expect(credit).toHaveText("RevenueCat via Klutch Studio");
+  await expect(tile.locator("h3")).toHaveCSS("opacity", "1");
+  await expect(credit).toHaveCSS("opacity", "1");
+  expect(await credit.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
 });

@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/work/all`,
+      lastModified: CONTENT_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     // Service pages sit between the home page and the projects they link to.
     ...SERVICE_PAGES.map((page) => ({
       url: `${SITE_URL}/services/${page.slug}`,

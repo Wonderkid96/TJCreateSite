@@ -245,14 +245,13 @@ test("project modals — every kind renders media at non-zero size", async ({
     return;
   }
 
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/work/all", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(2000);
   await dismissSplashIfVisible(page);
 
   // Walk the DOM for every clickable project tile. Skip tiles whose click
   // opens an external URL (externalUrl in content.ts) — those use
   // window.open and would navigate or popup-block the test.
-  await page.getByRole("button", { name: "All work", exact: true }).click();
   const tileCount = await page.locator("#work button.portfolio-project").count();
   const failures: string[] = [];
 
